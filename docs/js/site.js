@@ -82,6 +82,7 @@ SiteApp.build = function (keepSectionKey = "") {
             ShipSection();
             FitSection();
             FaqSection();
+            FamilySection();
             FooterSection();
 
         endGroup();

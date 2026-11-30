@@ -22,6 +22,7 @@ const CONFIG = {
 
     // *** BRAND:
     brandName: "OzdenUI for Tauri",
+    familySelf: "tauri", // this site in the strip of the family (js/sections/family.js)
     templateName: "Tauri Starter", // the name of the app of the template (tauri.conf.json: productName)
     logoFile: "assets/ozdenui-tauri-dark.svg", // the logo of OzdenUI FOR TAURI (381 x 130), its version for the dark bar
 
