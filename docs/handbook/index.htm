@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>Tauri Starter – The Handbook</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn the Tauri Starter template step by step: the project, the page, commands, events, plugins, the window, security, tests, building and releasing. Eleven short chapters for people who know some JavaScript and have not written Rust.">
+    <meta name="keywords" content="Tauri, Tauri 2, Tauri template, Tauri tutorial, Rust, basic.js, desktop app, JavaScript desktop app, handbook, invoke, Tauri commands, Tauri plugins">
+    <meta name="author" content="Buğra Özden">
+    <meta name="theme-color" content="#FBFAF7">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- LANGUAGES: The same page in English (https://bug7a.github.io/ozdenui-tauri-template/handbook/) and in Turkish (?lang=tr).
+         canonical is added by js/site.js: it is different for each language. -->
+    <link rel="alternate" hreflang="en" href="https://bug7a.github.io/ozdenui-tauri-template/handbook/">
+    <link rel="alternate" hreflang="tr" href="https://bug7a.github.io/ozdenui-tauri-template/handbook/?lang=tr">
+    <link rel="alternate" hreflang="x-default" href="https://bug7a.github.io/ozdenui-tauri-template/handbook/">
+
+    <!-- SEO: The page has two languages at the same address: ?lang=tr / ?lang=en (js/site.js, the default one has no ?lang).
+         The published address is CONFIG.siteURL (js/config.js): js/site.js adds canonical, hreflang, og:url and og:image
+         with it. It is "" here; _make-repo.sh --with-site of the template writes it into the copy it publishes
+         (docs/handbook/). The address is also written below (hreflang, og:url, og:image): link previews do not run
+         JavaScript.
+         The <noscript> part and the JSON-LD are made from js/config.js (the chapters) and the titles of the chapters: keep
+         them the same when they change. -->
+
+    <!-- SOCIAL (link preview) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OzdenUI for Tauri">
+    <meta property="og:title" content="Tauri Starter – The Handbook">
+    <meta property="og:description" content="Learn the Tauri Starter template step by step: the project, the page, commands, events, plugins, the window, security, tests, building and releasing. Eleven short chapters for people who know some JavaScript and have not written Rust.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <meta property="og:url" content="https://bug7a.github.io/ozdenui-tauri-template/handbook/">
+    <meta property="og:image" content="https://bug7a.github.io/ozdenui-tauri-template/images/app-home.png">
+    <meta property="og:image:width" content="1920">
+    <meta property="og:image:height" content="1216">
+    <meta property="og:image:alt" content="Tauri Starter – a desktop app made of basic.js and Rust">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- STRUCTURED DATA (schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Book",
+        "name": "Tauri Starter – The Handbook",
+        "description": "Learn the Tauri Starter template step by step: the project, the page, commands, events, plugins, the window, security, tests, building and releasing. Eleven short chapters for people who know some JavaScript and have not written Rust.",
+        "inLanguage": [
+            "en",
+            "tr"
+        ],
+        "isAccessibleForFree": true,
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "about": {
+            "@type": "SoftwareSourceCode",
+            "name": "Tauri Starter",
+            "programmingLanguage": ["JavaScript", "Rust"],
+            "runtimePlatform": "Tauri 2",
+            "codeRepository": "https://github.com/bug7a/ozdenui-tauri-template"
+        },
+        "hasPart": [
+            { "@type": "Chapter", "name": "Introduction", "position": 1 },
+            { "@type": "Chapter", "name": "Getting started", "position": 2 },
+            { "@type": "Chapter", "name": "The project", "position": 3 },
+            { "@type": "Chapter", "name": "The page", "position": 4 },
+            { "@type": "Chapter", "name": "Commands", "position": 5 },
+            { "@type": "Chapter", "name": "Events and state", "position": 6 },
+            { "@type": "Chapter", "name": "Plugins", "position": 7 },
+            { "@type": "Chapter", "name": "The window and the app", "position": 8 },
+            { "@type": "Chapter", "name": "Security", "position": 9 },
+            { "@type": "Chapter", "name": "Tests and checks", "position": 10 },
+            { "@type": "Chapter", "name": "Building and releasing", "position": 11 },
+            { "@type": "Chapter", "name": "Troubleshooting", "position": 12 }
+        ],
+        "author": {
+            "@type": "Person",
+            "name": "Buğra Özden",
+            "url": "https://bug7a.github.io/",
+            "sameAs": [
+                "https://github.com/bug7a/",
+                "https://www.linkedin.com/in/bugra-ozden/"
+            ]
+        }
+    }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><!-- The calendula of the logo of OzdenUI FOR TAURI -->
+
+    <!-- LIBRARY FILES (the basic folder of the repository; _make-standalone.sh makes a copy that works alone) -->
+    <link rel="preload" href="../basic/font/open-sans/OpenSans-Regular.ttf" as="font" crossorigin="anonymous">
+    <link rel="preload" href="../basic/font/open-sans/OpenSans-Bold.ttf" as="font" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="../basic/basic.min.css">
+    <script src="../basic/basic.min.js" type="text/javascript" charset="utf-8"></script>
+    <script src="../basic/scroll-bar.min.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- COMPONENT FILES -->
+    <script src="../comp/components.min.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- SITE FILES (js/code-highlight.js: the one of the main page, with all the languages of the chapters) -->
+    <script src="js/code-highlight.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/config.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/texts.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/theme.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/markdown.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/code-block.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/doc-view.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/layout.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/site.js" type="text/javascript" charset="utf-8"></script>
+
+    <!--
+
+    /* Bismillah */
+
+    index.htm - Tauri Starter v0.1 (OzdenUI for Tauri)
+
+    THE HANDBOOK PAGE of the site: the handbook of the template as a web page. The Markdown chapters of
+    04-templates/tauri-starter/handbook (english/, turkce/: copies made by ../tools/update-handbook.sh), drawn with
+    basic.js, with a menu, a search, "On this page" and two languages. The engine is the one of
+    03-webpages/webpage-handbook (the handbook of basic.js), without the live examples: the code of the template needs
+    the app (Rust and the window of Tauri).
+    - Texts: js/texts.js  |  Chapters and settings: js/config.js  |  Colors: js/theme.js  |  Code colors: js/code-highlight.js
+    - The flow of the page: js/site.js -> start()
+    - The chapters are read with fetch: open the folder with a web server (VS Code Live Server).
+
+    Started Date: November 2026
+    Webpage: https://bug7a.github.io/ozdenui-tauri-template/
+
+    Copyright 2020-2026 Bugra Ozden <bugra.ozden@gmail.com> (https://bug7a.github.io/)
+    Licensed under the Apache License, Version 2.0
+    SPDX-License-Identifier: Apache-2.0
+
+    -->
+
+    <style>
+
+        /* The text shown when JavaScript is off */
+        .noscript-box {
+            position: absolute;
+            left: 0px;
+            top: 0px;
+            height: 100%;
+            overflow: auto; /* WHY: basic.css turns off the scrolling of <body>. */
+            width: 100%;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            font-family: opensans;
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(0, 0, 0, 0.82);
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <noscript>
+        <div class="noscript-box">
+            <div style="max-width: 760px; margin: 0 auto; text-align: left;">
+                <p><a href="?lang=tr" hreflang="tr" lang="tr" style="color: inherit;">Türkçe</a></p>
+                <h1>Tauri Starter – The Handbook</h1>
+                <p>A desktop app made with Tauri 2: the window is a basic.js page in plain JavaScript (no npm, no build step for the page), the work is done in Rust. Eleven short chapters for people who know some JavaScript and have not written Rust or used Tauri.</p>
+                <h2>Start here</h2>
+                <ul>
+                    <li><a href="#/start" style="color: inherit;">Introduction</a></li>
+                </ul>
+                <h2>The basics</h2>
+                <ul>
+                    <li><a href="#/getting-started" style="color: inherit;">1. Getting started</a></li>
+                    <li><a href="#/the-project" style="color: inherit;">2. The project</a></li>
+                    <li><a href="#/the-page" style="color: inherit;">3. The page</a></li>
+                </ul>
+                <h2>Talking to Rust</h2>
+                <ul>
+                    <li><a href="#/commands" style="color: inherit;">4. Commands</a></li>
+                    <li><a href="#/events-and-state" style="color: inherit;">5. Events and state</a></li>
+                    <li><a href="#/plugins" style="color: inherit;">6. Plugins</a></li>
+                </ul>
+                <h2>The app</h2>
+                <ul>
+                    <li><a href="#/the-window-and-the-app" style="color: inherit;">7. The window and the app</a></li>
+                    <li><a href="#/security" style="color: inherit;">8. Security</a></li>
+                </ul>
+                <h2>Shipping</h2>
+                <ul>
+                    <li><a href="#/tests-and-checks" style="color: inherit;">9. Tests and checks</a></li>
+                    <li><a href="#/building-and-releasing" style="color: inherit;">10. Building and releasing</a></li>
+                    <li><a href="#/troubleshooting" style="color: inherit;">11. Troubleshooting</a></li>
+                </ul>
+                <p>The chapters are Markdown files: <a href="english/README.md" style="color: inherit;">English</a>, <a href="turkce/README.md" style="color: inherit;">Türkçe</a>. The main page: <a href="../" style="color: inherit;">OzdenUI for Tauri</a>. A community template, not an official Tauri project.</p>
+            </div>
+        </div>
+    </noscript>
+
+</body>
+
+</html>

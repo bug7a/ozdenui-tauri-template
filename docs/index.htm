@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>OzdenUI for Tauri – Desktop apps made of OzdenUI and Rust</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A Tauri 2 template: the window is an OzdenUI page (basic.js and its components), the work is done in Rust. A 3.6 MB app on macOS and Windows, tests in the real window, a handbook of 11 chapters and the rules for an AI assistant. No npm and no build step for the page.">
+    <meta name="keywords" content="OzdenUI, basic.js, Tauri, Tauri 2 template, Rust, desktop app, JavaScript desktop app, Electron alternative, small desktop app, AGENTS.md">
+    <meta name="author" content="Bugra Ozden">
+    <meta name="theme-color" content="#0F1012">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- SEO: The page has two languages at the same address: ?lang=tr / ?lang=en (js/site.js, the default one has no ?lang).
+         The published address is not known yet: CONFIG.siteURL (js/config.js) is "". When it is given, js/site.js adds
+         canonical, hreflang, og:url and og:image; write them here too then (link previews do not run JavaScript),
+         as 03-webpages/webpage-basicjs/index.htm does.
+         The <noscript> part and the JSON-LD are made from js/texts.js: keep them the same when the texts change. -->
+
+    <!-- SOCIAL (link preview) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OzdenUI for Tauri">
+    <meta property="og:title" content="OzdenUI for Tauri – Desktop apps made of OzdenUI and Rust">
+    <meta property="og:description" content="A Tauri 2 template: the window is an OzdenUI page (basic.js and its components), the work is done in Rust. A 3.6 MB app on macOS and Windows, tests in the real window, a handbook of 11 chapters and the rules for an AI assistant. No npm and no build step for the page.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- STRUCTURED DATA (schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "OzdenUI for Tauri",
+        "description": "A Tauri 2 template: the window is an OzdenUI page (basic.js and its components), the work is done in Rust. A 3.6 MB app on macOS and Windows, tests in the real window, a handbook of 11 chapters and the rules for an AI assistant. No npm and no build step for the page.",
+        "programmingLanguage": ["JavaScript", "Rust"],
+        "runtimePlatform": "Tauri 2",
+        "codeRepository": "https://github.com/bug7a/ozdenui-tauri-template",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "isAccessibleForFree": true,
+        "inLanguage": [
+            "en",
+            "tr"
+        ],
+        "keywords": "Tauri template, desktop app, OzdenUI, basic.js, Rust",
+        "version": "0.1.0",
+        "url": "https://bug7a.github.io/ozdenui-tauri-template/",
+        "author": {
+            "@type": "Person",
+            "name": "Buğra Özden",
+            "url": "https://bug7a.github.io/",
+            "sameAs": [
+                "https://github.com/bug7a/",
+                "https://www.linkedin.com/in/bugra-ozden/"
+            ]
+        }
+    }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><!-- The calendula of the logo of OzdenUI FOR TAURI -->
+
+    <!-- LIBRARY FILES (the basic folder of the repository; _make-standalone.sh makes a copy that works alone) -->
+    <link rel="preload" href="basic/font/open-sans/OpenSans-Regular.ttf" as="font" crossorigin="anonymous">
+    <link rel="preload" href="basic/font/open-sans/OpenSans-Bold.ttf" as="font" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="basic/basic.min.css">
+    <script src="basic/basic.min.js" type="text/javascript" charset="utf-8"></script>
+    <script src="basic/scroll-bar.min.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- COMPONENT FILES -->
+    <script src="comp/components.min.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- SITE FILES -->
+    <script src="js/config.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/texts.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/samples.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/image-sizes.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/theme.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/code-highlight.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/shots.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/header.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- SECTION FILES -->
+    <script src="js/sections/hero.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/how.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/events.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/why.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/plugins.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/checks.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/download.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/start.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/learn.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/inside.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/ship.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/fit.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/faq.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/footer.js" type="text/javascript" charset="utf-8"></script>
+
+    <script src="js/site.js" type="text/javascript" charset="utf-8"></script>
+
+    <!--
+
+    /* Bismillah */
+
+    BASIC.JS FOR TAURI WEBSITE - v26.11
+    - The page of the Tauri template (04-templates/tauri-starter): the sister of 03-webpages/webpage-basicjs (the same
+      theme, header and build). Its handbook page is handbook/index.htm (the chapters of the template).
+    - The whole page is drawn with basic.js. The code is shown, not run; the pictures are the real window of the app
+      on macOS (tools/make-images.sh).
+    - Texts: js/texts.js  |  Code: js/samples.js  |  Settings: js/config.js  |  Colors: js/theme.js
+    - The flow of the page: js/site.js -> SiteApp.build()
+
+    Started Date: November 2026
+    Webpage: https://bug7a.github.io/ozdenui-tauri-template/
+
+    Copyright 2020-2026 Bugra Ozden <bugra.ozden@gmail.com> (https://bug7a.github.io/)
+    Licensed under the Apache License, Version 2.0
+    SPDX-License-Identifier: Apache-2.0
+
+    -->
+
+    <style>
+
+        /* The text shown when JavaScript is off */
+        .noscript-box {
+            position: absolute;
+            left: 0px;
+            top: 0px;
+            height: 100%;
+            overflow: auto; /* WHY: basic.css turns off the scrolling of <body>. */
+            width: 100%;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            font-family: opensans;
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(0, 0, 0, 0.82);
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <noscript>
+        <div class="noscript-box">
+            <div style="max-width: 760px; margin: 0 auto; text-align: left;">
+                <p><a href="?lang=tr" hreflang="tr" lang="tr" style="color: inherit;">Türkçe</a></p>
+                <h1>Desktop apps made of OzdenUI and Rust</h1>
+                <p>A Tauri template: the window is an OzdenUI page (basic.js and its components), the work that touches the computer is done in Rust. Write the interface in plain JavaScript and ship a small app for three systems. The app of the template is a small file browser.</p>
+                <p>v0.1.0 · Tauri 2 · macOS, Windows, Linux · a 3.6&nbsp;MB app on macOS and Windows · 10 tests and a window check · a handbook of 11 chapters · no npm, no build step for the page · Apache 2.0</p>
+                <p><code>npm create basicjs@latest my-app -- --template tauri</code></p>
+                <h2>The page asks, Rust answers</h2>
+                <p>A function of Rust becomes a command (list_folder); the page calls it by its name with window.__TAURI__.core.invoke() in ui/backend.js and gets a promise. The answer is a plain object; an Err of Rust is the error of the promise.</p>
+                <h2>Rust tells the page how it goes</h2>
+                <p>A long job runs in a thread of Rust and sends events (app.emit); the page listens and shows each result as it comes. "Sizes" measures every folder and fills the rows one by one.</p>
+                <h2>Small, fast, and plain JavaScript</h2>
+                <ul>
+                    <li><b>A few megabytes.</b> The app is 3.6&nbsp;MB on macOS and Windows, its installers 1.4 to 1.9&nbsp;MB: Tauri uses the web view of the system.</li>
+                    <li><b>Fast to the screen.</b> A call to Rust and back takes about 1&nbsp;ms; a folder of 100,000 entries reaches the page in 0.3&nbsp;s.</li>
+                    <li><b>No build step for the page.</b> basic.js, its components and your code are plain files in ui/.</li>
+                    <li><b>Safe by default.</b> A strict security policy and a capabilities file: the page runs only the scripts of the app and uses only what it is allowed.</li>
+                </ul>
+                <h2>The dialogs of the system, with no Rust to write</h2>
+                <p>cargo tauri add dialog wrote the line of Cargo.toml, the .plugin(...) line of main.rs and the permission dialog:default (made narrower in the template: dialog:allow-open); the page calls window.__TAURI__.dialog.open({ directory: true }). The other official plugins of Tauri work the same way.</p>
+                <h2>Checked in its real window</h2>
+                <p>cargo test runs 10 tests (4 of them read the page and Rust together). The window check opens the real window, uses the page as a person would and prints a PASS line for every step. The workflow tests.yml runs them on Linux, macOS and Windows at every push.</p>
+                <h2>The demo, ready to open</h2>
+                <p>For macOS (.dmg, Apple Silicon and Intel), Windows (-setup.exe, .msi) and Linux (.AppImage, .deb, .rpm), on the releases page of the repository. It is not signed with a certificate: macOS asks once (System Settings > Privacy & Security > Open Anyway), Windows too (More info > Run anyway).</p>
+                <h2>Four steps</h2>
+                <ol>
+                    <li><b>Make your copy.</b> With the Use this template button on GitHub, or with npm.</li>
+                    <li><b>Set up Rust, once.</b> Rust 1.90 or newer, the tools of your system and the Tauri CLI.</li>
+                    <li><b>Run it.</b> cargo tauri dev</li>
+                    <li><b>Build the app.</b> cargo tauri build</li>
+                </ol>
+                <h2>Learn it step by step</h2>
+                <p><a href="handbook/" style="color: inherit;">The handbook</a>: 11 chapters in English and Turkish, from the first run to a release: getting started, the project, the page, commands, events and state, plugins, the window and the app, security, tests and checks, building and releasing, troubleshooting.</p>
+                <h2>With an AI assistant</h2>
+                <p>AGENTS.md of the template is what an AI assistant must know to change the app: where the truth is, the three patterns, the rules of a basic.js page, the mistakes to avoid and the checks to run. Claude Code reads it through CLAUDE.md; most other tools read AGENTS.md by themselves. The same text is on this site as llms.txt.</p>
+                <h2>One tag, three systems</h2>
+                <p>Push a tag that is the version of Cargo.toml: the workflow build.yml builds the app for macOS (Apple Silicon and Intel), Windows and Linux into a draft release.</p>
+                <p>OzdenUI for Tauri is a community template: not an official project of Tauri. Made with <a href="https://bug7a.github.io/basic.js/" style="color: inherit;">basic.js</a>, as this page. Developed with the help of Claude Code (Anthropic). Apache 2.0.</p>
+            </div>
+        </div>
+    </noscript>
+
+</body>
+
+</html>
