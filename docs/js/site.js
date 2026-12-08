@@ -80,6 +80,7 @@ SiteApp.build = function (keepSectionKey = "") {
             LearnSection();
             InsideSection();
             ShipSection();
+            RealAppSection();
             FitSection();
             FaqSection();
             FamilySection();

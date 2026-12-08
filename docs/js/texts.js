@@ -221,6 +221,22 @@ const TEXTS = {
             "\"Run workflow\" builds the same files without a release",
         ],
 
+        // A REAL APP
+        realAppEyebrow: "A real app",
+        realAppTitle: "Ozden DB, built on this plan",
+        realAppLead: "A small, free database editor for macOS, Windows and Linux. Its source shows where an app started like this one goes when it grows.",
+        realAppPoints: [
+            "the window is an OzdenUI page in the minimal look, light and dark: 19 components, one file for each tab and dialog",
+            "only <code>ui/backend.js</code> calls Rust; in a browser it answers from <code>ui/sample.js</code>, so the same page is the live demo of its website",
+            "the work is done in a Rust core without Tauri: one driver for each database",
+            "the same checks: <code>cargo test</code> and a window check of about 200 steps, on Linux, macOS and Windows at every push",
+        ],
+        realAppLessons: "What it taught came back into this template: a smaller <code>target/</code> folder, <code>try-deb.yml</code>, the password store on Linux (handbook 11).",
+        realAppSite: "Ozden DB",
+        realAppSiteHint: "The website of Ozden DB, with a live demo of its window",
+        realAppSource: "Its source",
+        realAppShotAlt: "The window of Ozden DB: a tree of databases at the left, the rows of a table at the right; a changed cell, a deleted row and a new row wait for Save",
+
         // WHERE IT FITS
         fitEyebrow: "Where it fits",
         fitTitle: "Apps people install",
@@ -456,6 +472,22 @@ const TEXTS = {
             "sürüm siz yayınlayana kadar taslak kalır",
             "\"Run workflow\" aynı dosyaları sürümsüz derler",
         ],
+
+        // A REAL APP
+        realAppEyebrow: "Gerçek bir uygulama",
+        realAppTitle: "Ozden DB, aynı planla yapıldı",
+        realAppLead: "macOS, Windows ve Linux için küçük, ücretsiz bir veritabanı editörü. Kaynak kodu, böyle başlayan bir uygulamanın büyüyünce nereye vardığını gösterir.",
+        realAppPoints: [
+            "penceresi minimal görünümde (açık ve koyu) bir OzdenUI sayfası: 19 bileşen, her sekme ve pencere için bir dosya",
+            "Rust'ı yalnız <code>ui/backend.js</code> çağırır; tarayıcıda <code>ui/sample.js</code>'ten cevap verir, böylece aynı sayfa sitesindeki canlı demodur",
+            "iş, Tauri'siz bir Rust çekirdeğinde yapılır: her veritabanı için bir sürücü",
+            "aynı denetimler: <code>cargo test</code> ve yaklaşık 200 adımlık bir pencere denetimi, her gönderimde Linux, macOS ve Windows'ta",
+        ],
+        realAppLessons: "Öğrettikleri bu şablona döndü: daha küçük bir <code>target/</code> klasörü, <code>try-deb.yml</code>, Linux'ta şifre deposu (el kitabı 11).",
+        realAppSite: "Ozden DB",
+        realAppSiteHint: "Ozden DB'nin sitesi, penceresinin canlı demosuyla",
+        realAppSource: "Kaynak kodu",
+        realAppShotAlt: "Ozden DB'nin penceresi: solda veritabanlarının ağacı, sağda bir tablonun satırları; değişen bir hücre, silinen bir satır ve yeni bir satır Save'i bekliyor",
 
         // WHERE IT FITS
         fitEyebrow: "Nerede uygun",

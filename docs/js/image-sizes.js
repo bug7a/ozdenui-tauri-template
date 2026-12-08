@@ -7,4 +7,5 @@
 const IMAGE_SIZES = {
     "app-home": [1920, 1216],
     "app-sizes": [1920, 1216],
+    "ozden-db": [1100, 700],
 };

@@ -39,6 +39,10 @@ const CONFIG = {
     useTemplateURL: "https://github.com/bug7a/ozdenui-tauri-template/generate",
     npmTemplate: "tauri", // npm create basicjs@latest my-app -- --template tauri
 
+    // *** A REAL APP: Ozden DB, built on the plan of the template (js/sections/real-app.js)
+    realAppURL: "https://bug7a.github.io/ozden-db/", // its website, with a live demo of its window
+    realAppSourceURL: "https://github.com/bug7a/ozden-db",
+
     // *** THE HANDBOOK OF THE TEMPLATE: a page of this site (handbook/index.htm); its language follows the page.
     // WHY the file and not the folder: Live Server shows the list of a folder that has no index.html; GitHub Pages
     //     serves both, and the handbook page gives its own canonical address (handbook/).
