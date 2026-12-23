@@ -309,6 +309,7 @@ SAMPLES.tree = [
     ["│   ├── src/main.rs", "tree.main"],
     ["│   ├── src/files.rs", "tree.files"],
     ["│   ├── src/sizes.rs", "tree.sizesRs"],
+    ["│   ├── src/theme.rs", "tree.themeRs"],
     ["│   ├── src/check.rs", "tree.check"],
     ["│   └── tests/project.rs", "tree.projectTests"],
     ["├── checks/window-check.js", "tree.windowCheck"],
