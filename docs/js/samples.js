@@ -300,6 +300,7 @@ SAMPLES.tree = [
     ["│   ├── backend.js", "tree.backend"],
     ["│   ├── app.js", "tree.app"],
     ["│   ├── sizes.js", "tree.sizes"],
+    ["│   ├── theme.js", "tree.theme"],
     ["│   ├── basic/", "tree.basic"],
     ["│   └── comp/", "tree.comp"],
     ["├── src-tauri/", "tree.srcTauri"],

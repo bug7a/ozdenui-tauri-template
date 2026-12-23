@@ -78,7 +78,7 @@ const CONFIG = {
     bigFolderTime: "0.3 s",
     rustTests: 16, // cargo test on macOS and Linux (15 on Windows)
     projectTests: 6, // of them, the tests that read the page and Rust together (tests/project.rs)
-    checkSteps: 24, // the PASS lines of the window check on macOS
+    checkSteps: 26, // the PASS lines of the window check on macOS
     license: "Apache 2.0",
 
     // *** THE SECTIONS OF THE HEADER:
